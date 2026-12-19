@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Django
+var/db.sqlite3
+var/static/
+var/models/
+*.log
+
+# Env & secrets
+.env
+.env.local
+!.env.example
+
+# Test/coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE/OS
+.idea/
+.vscode/
+.DS_Store
+
+# Vendor is READ-ONLY upstream code — always tracked; never ignored.

@@ -1,0 +1,998 @@
+{
+  "hf_repo": "eng7mi/yemeni-emotion-analysis-pro",
+  "families": {
+    "v2": {
+      "family": "v2",
+      "version": "13-emotions",
+      "num_labels": 13,
+      "multi_label": true,
+      "labels": [
+        {
+          "id": 0,
+          "name": "humor",
+          "name_ar": "فكاهة / سخرية"
+        },
+        {
+          "id": 1,
+          "name": "desire_longing",
+          "name_ar": "شوق / تمني"
+        },
+        {
+          "id": 2,
+          "name": "pride",
+          "name_ar": "فخر / اعتزاز"
+        },
+        {
+          "id": 3,
+          "name": "sadness",
+          "name_ar": "حزن / ألم"
+        },
+        {
+          "id": 4,
+          "name": "anger",
+          "name_ar": "غضب / استياء"
+        },
+        {
+          "id": 5,
+          "name": "love_affection",
+          "name_ar": "حب / مودة"
+        },
+        {
+          "id": 6,
+          "name": "gratitude",
+          "name_ar": "امتنان / شكر"
+        },
+        {
+          "id": 7,
+          "name": "admiration",
+          "name_ar": "إعجاب / تقدير"
+        },
+        {
+          "id": 8,
+          "name": "hope_optimism",
+          "name_ar": "أمل / تفاؤل"
+        },
+        {
+          "id": 9,
+          "name": "surprise",
+          "name_ar": "دهشة / مفاجأة"
+        },
+        {
+          "id": 10,
+          "name": "fear_anxiety",
+          "name_ar": "خوف / قلق"
+        },
+        {
+          "id": 11,
+          "name": "joy",
+          "name_ar": "فرح / سعادة"
+        },
+        {
+          "id": 12,
+          "name": "NEUTRAL",
+          "name_ar": "محايد"
+        }
+      ]
+    },
+    "v3": {
+      "family": "v3",
+      "version": "6-emotions",
+      "num_labels": 6,
+      "multi_label": true,
+      "labels": [
+        {
+          "id": 0,
+          "name": "POSITIVE",
+          "name_ar": "إيجابي (فرح / أمل / فخر / إعجاب / امتنان)"
+        },
+        {
+          "id": 1,
+          "name": "NEUTRAL",
+          "name_ar": "محايد"
+        },
+        {
+          "id": 2,
+          "name": "AFFECTION",
+          "name_ar": "مودة ومحبة (حب / شوق)"
+        },
+        {
+          "id": 3,
+          "name": "ANGER",
+          "name_ar": "غضب واستياء"
+        },
+        {
+          "id": 4,
+          "name": "SADNESS",
+          "name_ar": "حزن وألم"
+        },
+        {
+          "id": 5,
+          "name": "FEAR",
+          "name_ar": "خوف وقلق"
+        }
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "marbertv2_v2",
+      "slug": "marbertv2_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "MARBERTv2",
+      "description": "الأفضل فردياً في v2 — MARBERTv2 مُدرّب повностью",
+      "backbone": "UBC-NLP/MARBERTv2",
+      "hf_checkpoint_path": "checkpoints/marbertv2_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 165.72,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.88153,
+        "test_macro_f1": 0.69521,
+        "test_weighted_f1": 0.87981,
+        "test_ece": 0.01743,
+        "test_top2_accuracy": 0.96136
+      }
+    },
+    {
+      "id": "marbert_v1_v2",
+      "slug": "marbert_v1_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "MARBERT v1",
+      "description": "MARBERT v1 الكلاسيكي",
+      "backbone": "UBC-NLP/MARBERT",
+      "hf_checkpoint_path": "checkpoints/marbert_v1_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 165.72,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.85131,
+        "test_macro_f1": 0.72317,
+        "test_weighted_f1": 0.85023,
+        "test_ece": 0.0114,
+        "test_top2_accuracy": 0.9468
+      }
+    },
+    {
+      "id": "camelbert_mix_v2",
+      "slug": "camelbert_mix_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "CAMeLBERT-Mix",
+      "description": "CAMeLBERT بنكيزة مزيج اللهجات",
+      "backbone": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+      "hf_checkpoint_path": "checkpoints/camelbert_mix_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 111.96,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.8342,
+        "test_macro_f1": 0.69555,
+        "test_weighted_f1": 0.83181,
+        "test_ece": 0.0115,
+        "test_top2_accuracy": 0.93625
+      }
+    },
+    {
+      "id": "camelbert_da_v2",
+      "slug": "camelbert_da_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "CAMeLBERT-DA",
+      "description": "CAMeLBERT بنكيزة اللهجات",
+      "backbone": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+      "hf_checkpoint_path": "checkpoints/camelbert_da_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 111.96,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.85835,
+        "test_macro_f1": 0.65952,
+        "test_weighted_f1": 0.85557,
+        "test_ece": 0.01229,
+        "test_top2_accuracy": 0.94734
+      }
+    },
+    {
+      "id": "qarib_dialect_v2",
+      "slug": "qarib_dialect_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "QARiB",
+      "description": "QARiB بنكيزة اللهجات (QCRI)",
+      "backbone": "qarib/bert-base-qarib",
+      "hf_checkpoint_path": "checkpoints/qarib_dialect_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 138.07,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.8478,
+        "test_macro_f1": 0.71666,
+        "test_weighted_f1": 0.84706,
+        "test_ece": 0.01615,
+        "test_top2_accuracy": 0.94541
+      }
+    },
+    {
+      "id": "arabertv02_twitter_base_v2",
+      "slug": "arabertv02_twitter_base_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "AraBERTv02-Twitter-Base",
+      "description": "AraBERT 0.2 تويتر بحجم القاعدة",
+      "backbone": "aubmindlab/bert-base-arabertv02-twitter",
+      "hf_checkpoint_path": "checkpoints/arabertv02_twitter_base_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 138.07,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.84669,
+        "test_macro_f1": 0.7245,
+        "test_weighted_f1": 0.84622,
+        "test_ece": 0.00913,
+        "test_top2_accuracy": 0.94745
+      }
+    },
+    {
+      "id": "araelectra_v2",
+      "slug": "araelectra_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "AraELECTRA",
+      "description": "AraELECTRA المدمج",
+      "backbone": "aubmindlab/araelectra-base-discriminator",
+      "hf_checkpoint_path": "checkpoints/araelectra_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 137.48,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.82846,
+        "test_macro_f1": 0.68323,
+        "test_weighted_f1": 0.8271,
+        "test_ece": 0.01173,
+        "test_top2_accuracy": 0.93375
+      }
+    },
+    {
+      "id": "saudibert_v2",
+      "slug": "saudibert_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "SaudiBERT",
+      "description": "SaudiBERT بنكيزة الخليج",
+      "backbone": "faisalq/SaudiBERT",
+      "hf_checkpoint_path": "checkpoints/saudibert_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 146.52,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.87634,
+        "test_macro_f1": 0.67509,
+        "test_weighted_f1": 0.87587,
+        "test_ece": 0.00983,
+        "test_top2_accuracy": 0.95743
+      }
+    },
+    {
+      "id": "arbertv2_v2",
+      "slug": "arbertv2_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "ARBERTv2",
+      "description": "ARBERTv2 فصحى",
+      "backbone": "UBC-NLP/ARBERTv2",
+      "hf_checkpoint_path": "checkpoints/arbertv2_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 165.72,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.85349,
+        "test_macro_f1": 0.65709,
+        "test_weighted_f1": 0.85322,
+        "test_ece": 0.01737,
+        "test_top2_accuracy": 0.94121
+      }
+    },
+    {
+      "id": "twitter_xlmr_v2",
+      "slug": "twitter_xlmr_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "Twitter-XLM-R",
+      "description": "XLM-RoBERTa تويتر متعدد اللغات",
+      "backbone": "cardiffnlp/twitter-xlm-roberta-base",
+      "hf_checkpoint_path": "checkpoints/twitter_xlmr_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 280.92,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.81838,
+        "test_macro_f1": 0.67261,
+        "test_weighted_f1": 0.81738,
+        "test_ece": 0.01423,
+        "test_top2_accuracy": 0.9282
+      }
+    },
+    {
+      "id": "mdeberta_v3_v2",
+      "slug": "mdeberta_v3_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "mDeBERTa-v3",
+      "description": "mDeBERTa v3 متعدد اللغات",
+      "backbone": "microsoft/mdeberta-v3-base",
+      "hf_checkpoint_path": "checkpoints/mdeberta_v3_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 281.1,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.80533,
+        "test_macro_f1": 0.64881,
+        "test_weighted_f1": 0.80355,
+        "test_ece": 0.01436,
+        "test_top2_accuracy": 0.9195
+      }
+    },
+    {
+      "id": "bge_m3_lora_v2",
+      "slug": "bge_m3_lora_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "BGE-M3 LoRA",
+      "description": "BGE-M3 مع محولات LoRA",
+      "backbone": "BAAI/bge-m3",
+      "hf_checkpoint_path": "checkpoints/bge_m3_lora_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 586.99,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.82087,
+        "test_macro_f1": 0.66937,
+        "test_weighted_f1": 0.81899,
+        "test_ece": 0.01303,
+        "test_top2_accuracy": 0.93061
+      }
+    },
+    {
+      "id": "arabertv02_large_lora_v2",
+      "slug": "arabertv02_large_lora_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "AraBERT-Large LoRA",
+      "description": "AraBERT Large مع LoRA",
+      "backbone": "aubmindlab/bert-large-arabertv02",
+      "hf_checkpoint_path": "checkpoints/arabertv02_large_lora_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 388.66,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.83262,
+        "test_macro_f1": 0.70913,
+        "test_weighted_f1": 0.8329,
+        "test_ece": 0.01236,
+        "test_top2_accuracy": 0.93671
+      }
+    },
+    {
+      "id": "arabertv02_twitter_large_lora_v2",
+      "slug": "arabertv02_twitter_large_lora_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "AraBERT-Twitter-Large LoRA",
+      "description": "AraBERT تويتر Large مع LoRA",
+      "backbone": "aubmindlab/bert-large-arabertv02-twitter",
+      "hf_checkpoint_path": "checkpoints/arabertv02_twitter_large_lora_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 388.66,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.87721,
+        "test_macro_f1": 0.7057,
+        "test_weighted_f1": 0.87604,
+        "test_ece": 0.01439,
+        "test_top2_accuracy": 0.95984
+      }
+    },
+    {
+      "id": "qwen3_1p7b_lora_v2",
+      "slug": "qwen3_1p7b_lora_v2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "Qwen3-1.7B LoRA",
+      "description": "Qwen3-1.7B لغوي مع LoRA",
+      "backbone": "Qwen/Qwen3-1.7B",
+      "hf_checkpoint_path": "checkpoints/qwen3_1p7b_lora_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 1774.91,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.81412,
+        "test_macro_f1": 0.66127,
+        "test_weighted_f1": 0.81098,
+        "test_ece": 0.01462,
+        "test_top2_accuracy": 0.92071
+      }
+    },
+    {
+      "id": "arabertv02_twitter_large",
+      "slug": "arabertv02_twitter_large",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "AraBERTv02-Twitter-Large FT",
+      "description": "AraBERT تويتر Large تدريب كامل",
+      "backbone": "aubmindlab/bert-large-arabertv02-twitter",
+      "hf_checkpoint_path": "checkpoints/arabertv02_twitter_large",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 373.13,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.87797,
+        "test_macro_f1": 0.6809,
+        "test_weighted_f1": 0.87674,
+        "test_ece": 0.02644,
+        "test_top2_accuracy": 0.95832
+      }
+    },
+    {
+      "id": "camelbert_mix",
+      "slug": "camelbert_mix",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "CAMeLBERT-Mix (legacy)",
+      "description": "نسخة أولية قديمة",
+      "backbone": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+      "hf_checkpoint_path": "checkpoints/camelbert_mix",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 111.17,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.86686,
+        "test_macro_f1": 0.62942,
+        "test_weighted_f1": 0.86382,
+        "test_ece": 0.02579,
+        "test_top2_accuracy": 0.95066
+      }
+    },
+    {
+      "id": "saudibert",
+      "slug": "saudibert",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "SaudiBERT (legacy)",
+      "description": "نسخة أولية قديمة",
+      "backbone": "faisalq/SaudiBERT",
+      "hf_checkpoint_path": "checkpoints/saudibert",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 145.73,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.8802,
+        "test_macro_f1": 0.69067,
+        "test_weighted_f1": 0.8797,
+        "test_ece": 0.03165,
+        "test_top2_accuracy": 0.95766
+      }
+    },
+    {
+      "id": "marbertv2",
+      "slug": "marbertv2",
+      "family": "v2",
+      "kind": "single",
+      "display_name": "MARBERTv2 (legacy)",
+      "description": "نسخة أولية قديمة",
+      "backbone": "UBC-NLP/MARBERTv2",
+      "hf_checkpoint_path": "checkpoints/marbertv2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 164.93,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.88586,
+        "test_macro_f1": 0.6861,
+        "test_weighted_f1": 0.88424,
+        "test_ece": 0.02802,
+        "test_top2_accuracy": 0.95955
+      }
+    },
+    {
+      "id": "student_distilled_v2",
+      "slug": "student_distilled_v2",
+      "family": "v2",
+      "kind": "distilled",
+      "display_name": "Student Distilled (13 فئة)",
+      "description": "نموذج مقطر من 10 معلمين v2 — جودة قريبة من الـ ensemble بثلث الحجم",
+      "backbone": "UBC-NLP/MARBERTv2",
+      "distilled_from": null,
+      "hf_checkpoint_path": "checkpoints/student_distilled_v2",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 165.72,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.86094,
+        "test_macro_f1": 0.73637,
+        "test_weighted_f1": 0.86015,
+        "test_ece": 0.01291,
+        "test_top2_accuracy": 0.95476
+      }
+    },
+    {
+      "id": "v2_ensemble",
+      "slug": "v2_ensemble",
+      "family": "v2",
+      "kind": "ensemble",
+      "display_name": "Ensemble v2 (13 فئة)",
+      "description": "خليط 10 نماذج معايرة بأوزان مُحسّنة — الأعلى جودة لـ 13 شعوراً",
+      "members": [
+        "arabertv02_twitter_base_v2",
+        "qarib_dialect_v2",
+        "marbert_v1_v2",
+        "araelectra_v2",
+        "twitter_xlmr_v2",
+        "camelbert_mix_v2",
+        "bge_m3_lora_v2",
+        "arabertv02_large_lora_v2",
+        "qwen3_1p7b_lora_v2",
+        "mdeberta_v3_v2"
+      ],
+      "hf_ensemble_config": "ensemble_pro/ensemble_config.json",
+      "params_millions": null,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.86454,
+        "test_macro_f1": 0.7465,
+        "test_multilabel_micro_f1": 0.84835,
+        "winner_strategy": "AllModels-Blend"
+      }
+    },
+    {
+      "id": "marbertv2_v3",
+      "slug": "marbertv2_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "MARBERTv2 (6 فئات)",
+      "description": "أفضل فردي v3 — MARBERTv2 مُدرّب على 6 فئات",
+      "backbone": "UBC-NLP/MARBERTv2",
+      "hf_checkpoint_path": "v3_user6/checkpoints/marbertv2_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 165.72,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.9073,
+        "test_macro_f1": 0.90796,
+        "test_weighted_f1": 0.90738,
+        "test_ece": 0.00992,
+        "test_top2_accuracy": 0.97649
+      }
+    },
+    {
+      "id": "arabertv02_twitter_base_v3",
+      "slug": "arabertv02_twitter_base_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "AraBERT-Twitter-Base (6 فئات)",
+      "description": "AraBERT تويتر على 6 فئات",
+      "backbone": "aubmindlab/bert-base-arabertv02-twitter",
+      "hf_checkpoint_path": "v3_user6/checkpoints/arabertv02_twitter_base_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 138.07,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.90165,
+        "test_macro_f1": 0.90252,
+        "test_weighted_f1": 0.90177,
+        "test_ece": 0.03074,
+        "test_top2_accuracy": 0.97115
+      }
+    },
+    {
+      "id": "marbert_v1_v3",
+      "slug": "marbert_v1_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "MARBERT v1 (6 فئات)",
+      "description": "MARBERT v1 على 6 فئات",
+      "backbone": "UBC-NLP/MARBERT",
+      "hf_checkpoint_path": "v3_user6/checkpoints/marbert_v1_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 165.72,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.90412,
+        "test_macro_f1": 0.90513,
+        "test_weighted_f1": 0.90427,
+        "test_ece": 0.01153,
+        "test_top2_accuracy": 0.97362
+      }
+    },
+    {
+      "id": "qarib_dialect_v3",
+      "slug": "qarib_dialect_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "QARiB (6 فئات)",
+      "description": "QARiB على 6 فئات",
+      "backbone": "qarib/bert-base-qarib",
+      "hf_checkpoint_path": "v3_user6/checkpoints/qarib_dialect_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 138.07,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.89909,
+        "test_macro_f1": 0.89982,
+        "test_weighted_f1": 0.8991,
+        "test_ece": 0.01337,
+        "test_top2_accuracy": 0.96869
+      }
+    },
+    {
+      "id": "saudibert_v3",
+      "slug": "saudibert_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "SaudiBERT (6 فئات)",
+      "description": "SaudiBERT على 6 فئات",
+      "backbone": "faisalq/SaudiBERT",
+      "hf_checkpoint_path": "v3_user6/checkpoints/saudibert_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 146.52,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.9034,
+        "test_macro_f1": 0.90431,
+        "test_weighted_f1": 0.90354,
+        "test_ece": 0.03847,
+        "test_top2_accuracy": 0.96787
+      }
+    },
+    {
+      "id": "camelbert_mix_v3",
+      "slug": "camelbert_mix_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "CAMeLBERT-Mix (6 فئات)",
+      "description": "CAMeLBERT على 6 فئات",
+      "backbone": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+      "hf_checkpoint_path": "v3_user6/checkpoints/camelbert_mix_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 111.96,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.89221,
+        "test_macro_f1": 0.89305,
+        "test_weighted_f1": 0.89239,
+        "test_ece": 0.00791,
+        "test_top2_accuracy": 0.96674
+      }
+    },
+    {
+      "id": "araelectra_v3",
+      "slug": "araelectra_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "AraELECTRA (6 فئات)",
+      "description": "AraELECTRA على 6 فئات",
+      "backbone": "aubmindlab/araelectra-base-discriminator",
+      "hf_checkpoint_path": "v3_user6/checkpoints/araelectra_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 137.48,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.88441,
+        "test_macro_f1": 0.88542,
+        "test_weighted_f1": 0.88468,
+        "test_ece": 0.00766,
+        "test_top2_accuracy": 0.96232
+      }
+    },
+    {
+      "id": "twitter_xlmr_v3",
+      "slug": "twitter_xlmr_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "Twitter-XLM-R (6 فئات)",
+      "description": "XLM-R على 6 فئات",
+      "backbone": "cardiffnlp/twitter-xlm-roberta-base",
+      "hf_checkpoint_path": "v3_user6/checkpoints/twitter_xlmr_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 280.92,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.87948,
+        "test_macro_f1": 0.8806,
+        "test_weighted_f1": 0.8798,
+        "test_ece": 0.00655,
+        "test_top2_accuracy": 0.95873
+      }
+    },
+    {
+      "id": "arabertv02_twitter_large_lora_v3",
+      "slug": "arabertv02_twitter_large_lora_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "AraBERT-Twitter-Large LoRA (6 فئات)",
+      "description": "AraBERT Large LoRA على 6 فئات",
+      "backbone": "aubmindlab/bert-large-arabertv02-twitter",
+      "hf_checkpoint_path": "v3_user6/checkpoints/arabertv02_twitter_large_lora_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 388.66,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.90525,
+        "test_macro_f1": 0.90571,
+        "test_weighted_f1": 0.90523,
+        "test_ece": 0.00698,
+        "test_top2_accuracy": 0.97454
+      }
+    },
+    {
+      "id": "arabertv02_large_lora_v3",
+      "slug": "arabertv02_large_lora_v3",
+      "family": "v3",
+      "kind": "single",
+      "display_name": "AraBERT-Large LoRA (6 فئات)",
+      "description": "AraBERT Large LoRA على 6 فئات",
+      "backbone": "aubmindlab/bert-large-arabertv02",
+      "hf_checkpoint_path": "v3_user6/checkpoints/arabertv02_large_lora_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 388.66,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.2318,
+        "test_macro_f1": 0.22493,
+        "test_weighted_f1": 0.22795,
+        "test_ece": 0.02297,
+        "test_top2_accuracy": 0.41577
+      }
+    },
+    {
+      "id": "student_distilled_v3",
+      "slug": "student_distilled_v3",
+      "family": "v3",
+      "kind": "distilled",
+      "display_name": "Student Distilled (6 فئات)",
+      "description": "نموذج مقطر على 6 فئات — خفيف وسريع",
+      "backbone": "UBC-NLP/MARBERTv2",
+      "distilled_from": null,
+      "hf_checkpoint_path": "v3_user6/checkpoints/student_distilled_v3",
+      "tokenizer_files": [
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json"
+      ],
+      "weights_file": "model.safetensors",
+      "metrics_file": "metrics.json",
+      "params_millions": 165.72,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.91233,
+        "test_macro_f1": 0.91285,
+        "test_weighted_f1": 0.91242,
+        "test_ece": 0.01456,
+        "test_top2_accuracy": 0.97752
+      }
+    },
+    {
+      "id": "v3_ensemble",
+      "slug": "v3_ensemble",
+      "family": "v3",
+      "kind": "ensemble",
+      "display_name": "Ensemble v3 (6 فئات)",
+      "description": "SuperHybrid-MetaEnsemble — الأعلى جودة لـ 6 مشاعر",
+      "members": [
+        "marbertv2_v3",
+        "arabertv02_twitter_base_v3",
+        "marbert_v1_v3",
+        "qarib_dialect_v3",
+        "saudibert_v3",
+        "camelbert_mix_v3",
+        "araelectra_v3",
+        "twitter_xlmr_v3",
+        "arabertv02_twitter_large_lora_v3",
+        "arabertv02_large_lora_v3"
+      ],
+      "hf_ensemble_config": "v3_user6/ensemble/ensemble_config.json",
+      "params_millions": null,
+      "is_transformer": true,
+      "supported": true,
+      "quality": {
+        "test_accuracy": 0.9151,
+        "test_macro_f1": 0.91562,
+        "test_multilabel_micro_f1": 0.91412,
+        "winner_strategy": "SuperHybrid-MetaEnsemble"
+      }
+    }
+  ],
+  "defaults": {
+    "v2": "v2_ensemble",
+    "v3": "v3_ensemble"
+  },
+  "v3_label_short_ar": {
+    "POSITIVE": "إيجابي",
+    "NEUTRAL": "محايد",
+    "AFFECTION": "مودة ومحبة",
+    "ANGER": "غضب",
+    "SADNESS": "حزن",
+    "FEAR": "خوف وقلق"
+  }
+}
